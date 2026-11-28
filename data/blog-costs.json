@@ -1881,10 +1881,28 @@
           "web_source_count": 0,
           "cost_in_usd_ticks": 127206000,
           "cost_usd": 0.0127206
+        },
+        {
+          "date": "2026-11-28",
+          "response_id": "91e7f87c-e990-4d9e-a0e2-a6503bac29bb",
+          "model": "grok-4.3",
+          "topic": "Live Features vs Planned Features in the APXN Ecosystem",
+          "article_slug": "live-features-vs-planned-features-in-the-apxn-ecosystem",
+          "stage": "research_packet_writing",
+          "input_tokens": 5203,
+          "cached_input_tokens": 128,
+          "output_tokens": 3502,
+          "reasoning_tokens": 1083,
+          "total_tokens": 8705,
+          "server_side_tools_used": 0,
+          "web_research_enabled": false,
+          "web_source_count": 0,
+          "cost_in_usd_ticks": 151243500,
+          "cost_usd": 0.01512435
         }
       ],
-      "total_cost_usd": 0.0127206
+      "total_cost_usd": 0.02784495
     }
   },
-  "last_updated": "2026-11-25"
+  "last_updated": "2026-11-28"
 }

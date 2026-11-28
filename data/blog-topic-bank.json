@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "language": "en",
-  "last_updated": "2026-11-25",
+  "last_updated": "2026-11-28",
   "purpose": "Editorially controlled topic bank for automated APXN Blog publishing, designed to support high-quality, original, policy-conscious content.",
   "rules": {
     "english_only": true,
@@ -520,7 +520,7 @@
       "topic": "Live Features vs Planned Features in the APXN Ecosystem",
       "category": "Development",
       "risk": "safe",
-      "status": "queued",
+      "status": "ready",
       "content_mode": "apxn",
       "source_profile": null,
       "knowledge_sections": [
@@ -531,7 +531,10 @@
       "auto_publish_allowed": true,
       "editorial_guard": "Keep implemented, UI-only, planned, and verify-before-publish statuses distinct throughout the article.",
       "queued_at": "2026-10-10",
-      "queue_priority": 26
+      "queue_priority": 26,
+      "article_id": "apxn-023",
+      "article_slug": "distinguishing-current-apxn-product-features-from-roadmap-plans",
+      "generated_at": "2026-11-28"
     },
     {
       "id": "bank-033",
@@ -625,11 +628,11 @@
     }
   ],
   "planner_state": {
-    "last_run": "2026-11-25",
+    "last_run": "2026-11-28",
     "available_topics": 15,
     "automation_eligible_available_topics": 13,
     "manual_or_review_topics": 2,
-    "queued_topics": 9,
+    "queued_topics": 8,
     "used_topics": 5,
     "category_load_after_run": {
       "APXN Guides": 5,
@@ -637,7 +640,7 @@
       "Web3": 2,
       "BSC": 2,
       "Security": 5,
-      "Education": 2,
+      "Education": 1,
       "Development": 3
     }
   }
