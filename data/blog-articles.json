@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-11-28",
+  "last_updated": "2026-11-30",
   "default_language": "en",
   "stats": {
-    "total_articles": 23,
+    "total_articles": 24,
     "published": 12,
-    "ready": 11,
+    "ready": 12,
     "drafts": 0,
     "featured": 1
   },
@@ -5081,6 +5081,244 @@
         }
       },
       "verified_against_knowledge": true
+    },
+    {
+      "id": "apxn-024",
+      "slug": "how-the-12-hour-apxn-points-claim-cycle-operates-in-the-current-application",
+      "title": "How the 12-Hour APXN Points Claim Cycle Operates in the Current Application",
+      "description": "Learn how the 12-hour APXN Points claim cycle works through cooldown logic, reward calculation and server-side checks that protect balances in the implemented product.",
+      "excerpt": "Learn how the 12-hour APXN Points claim cycle works through cooldown logic, reward calculation and server-side checks that protect balances in the implemented product.",
+      "category": "APXN Guides",
+      "language": "en",
+      "author": "Apex Network Editorial",
+      "status": "ready",
+      "featured": false,
+      "indexable": false,
+      "created_at": "2026-11-30",
+      "generated_at": "2026-11-30",
+      "updated_at": "2026-11-30",
+      "published_at": null,
+      "reading_minutes": 6,
+      "word_count": 1306,
+      "path": "",
+      "url": "",
+      "image": "",
+      "image_filename": "",
+      "keywords": [
+        "APXN Points",
+        "12-hour cooldown",
+        "points mining experience",
+        "claim cycle",
+        "mining rate",
+        "application balance",
+        "reward formula",
+        "server-side logic",
+        "referral bonus",
+        "in-app participation"
+      ],
+      "source": "automated_research_packet_pipeline",
+      "content_mode": "apxn",
+      "source_profile": null,
+      "seo_ready": true,
+      "facts_verified": true,
+      "duplicate_check": true,
+      "quality_check": true,
+      "seo": {
+        "title": "How the 12-Hour APXN Points Claim Cycle Operates in the Current Application",
+        "description": "Learn how the 12-hour APXN Points claim cycle works through cooldown logic, reward calculation and server-side checks that protect balances in the implemented product.",
+        "canonical": "https://apxn.network/blog/articles/how-the-12-hour-apxn-points-claim-cycle-operates-in-the-current-application.html",
+        "robots": "noindex, nofollow",
+        "article_schema": true,
+        "faq_schema": true
+      },
+      "content": {
+        "title": "How the 12-Hour APXN Points Claim Cycle Operates in the Current Application",
+        "description": "Learn how the 12-hour APXN Points claim cycle works through cooldown logic, reward calculation and server-side checks that protect balances in the implemented product.",
+        "keywords": [
+          "APXN Points",
+          "12-hour cooldown",
+          "points mining experience",
+          "claim cycle",
+          "mining rate",
+          "application balance",
+          "reward formula",
+          "server-side logic",
+          "referral bonus",
+          "in-app participation"
+        ],
+        "intro": {
+          "text": "The current APXN community product uses a mining-style points experience inside Telegram where users accumulate APXN Points. A normal claim has a 12-hour cooldown represented in the database logic as 43,200 seconds. Requests made before the cooldown expires do not receive a new reward. The reward formula multiplies elapsed seconds by the total mining rate that begins with the user's base mining rate and may include active-referral bonuses. The resulting points are added to the existing balance and the successful claim time becomes the new last-claim timestamp. The API can return the remaining retry time so the interface can show when the next claim becomes available. The 12-hour claim rule and the rate formula are current product mechanics rather than permanent promises.",
+          "evidence_ids": [
+            "APXN-01",
+            "APXN-02",
+            "APXN-03"
+          ]
+        },
+        "sections": [
+          {
+            "heading": "Cooldown Logic and Request Protection",
+            "paragraphs": [
+              {
+                "text": "The 12-hour claim rule uses 43,200 seconds as the cooldown period stored in the database logic. When a claim appears eligible the database logic performs an authoritative re-check while protecting the user's mutable balance row. This is important because two requests can arrive close together. The protected second check prevents concurrent requests from both awarding the same elapsed mining period. Requests made before the cooldown expires do not receive a new reward. The API can return the remaining retry time so the interface can show when the next claim becomes available.",
+                "evidence_ids": [
+                  "APXN-01",
+                  "APXN-11",
+                  "APXN-16"
+                ]
+              },
+              {
+                "text": "The 12-hour claim rule and the rate formula are current product mechanics not permanent promises. If the application later changes its rate cooldown or reward model articles must be updated from current executable logic rather than preserving old numbers merely because they appeared in an earlier article. The optimized claim RPC keeps the 12-hour cooldown and performs an authoritative re-check under a row lock before granting a reward. This approach ensures that only eligible claims after the cooldown period are processed.",
+                "evidence_ids": [
+                  "APXN-01",
+                  "APXN-11",
+                  "APXN-16"
+                ]
+              }
+            ]
+          },
+          {
+            "heading": "Mining-Style Experience and Current Implementation",
+            "paragraphs": [
+              {
+                "text": "The current APXN community product uses a mining-style points experience inside Telegram. The balance tracked by the application is APXN Points. The word mining describes the user experience of accumulating points over time. The current claim action is not proof-of-work does not solve cryptographic puzzles and should not be described as blockchain consensus mining. The automated blog must describe this as an in-app points system not proof-of-work blockchain mining. Editorial content may use phrases such as APXN Points mining experience or collect APXN Points when writing for users.",
+                "evidence_ids": [
+                  "APXN-02",
+                  "APXN-10",
+                  "APXN-15"
+                ]
+              },
+              {
+                "text": "Technical explanations should immediately clarify that the system calculates and records points in the application backend rather than performing proof-of-work blockchain mining. The current optimized claim RPC keeps the 12-hour cooldown and performs an authoritative re-check under a row lock before granting a reward. This design maintains consistency for the mining-style points experience while protecting the recorded balance through server-side controls. The application presents the claim process as a timed accumulation feature within the Telegram interface.",
+                "evidence_ids": [
+                  "APXN-02",
+                  "APXN-10",
+                  "APXN-15"
+                ]
+              }
+            ]
+          },
+          {
+            "heading": "Reward Formula and Base Mining Rate",
+            "paragraphs": [
+              {
+                "text": "The reward formula is based on elapsed seconds multiplied by the total mining rate. The total mining rate begins with the user's base mining rate and can include active-referral bonuses. The resulting APXN Points are added to the existing balance and the successful claim time becomes the new last-claim timestamp. A successful claim updates the user's points balance and last-claim timestamp through server-side database logic.",
+                "evidence_ids": [
+                  "APXN-03",
+                  "APXN-09",
+                  "APXN-13"
+                ]
+              },
+              {
+                "text": "The base mining rate provides the starting value for each calculation of earned points. When a claim is processed the elapsed time since the last successful claim is multiplied by the total rate that incorporates the base value. This produces the points credited to the balance. The last-claim timestamp is then refreshed to mark the beginning of the next cooldown period.",
+                "evidence_ids": [
+                  "APXN-03",
+                  "APXN-09",
+                  "APXN-13"
+                ]
+              }
+            ]
+          },
+          {
+            "heading": "Effective Rate and Active Referral Bonuses",
+            "paragraphs": [
+              {
+                "text": "The base APXN Points rate in the reviewed implementation is 0.00025 points per second. The user's effective rate can be higher when active referred friends qualify for the referral-speed bonus. The server-side claim logic uses the effective rate when calculating the amount credited after an eligible claim. The reward formula multiplies elapsed seconds by this effective total mining rate to determine the points added during a successful claim. The current application tracks APXN Points as an in-app participation balance.",
+                "evidence_ids": [
+                  "APXN-04",
+                  "APXN-08",
+                  "APXN-14"
+                ]
+              },
+              {
+                "text": "Active referred friends may increase the effective mining rate applied during each claim calculation. The server evaluates the effective rate after confirming that the 43,200-second cooldown has passed. This ensures that any referral-speed bonus is applied only to eligible claims. The claim cooldown seconds value of 43200 remains fixed in the current logic while the effective rate may vary based on the number of qualifying active referrals. All calculations remain within the implemented server-side rules.",
+                "evidence_ids": [
+                  "APXN-04",
+                  "APXN-08",
+                  "APXN-14"
+                ]
+              }
+            ]
+          },
+          {
+            "heading": "Backend Calculation and Terminology Guidance",
+            "paragraphs": [
+              {
+                "text": "Editorial content may use phrases such as APXN Points mining experience collect APXN Points or mining-style claim system when writing for users. Technical explanations should immediately clarify that the system calculates and records points in the application backend rather than performing proof-of-work blockchain mining. The reward formula used by the backend is elapsed seconds multiplied by total mining rate. This approach keeps the points system distinct from any blockchain consensus mechanism.",
+                "evidence_ids": [
+                  "APXN-05",
+                  "APXN-07",
+                  "APXN-18"
+                ]
+              },
+              {
+                "text": "The application backend handles all timing checks rate calculations and balance updates for the mining-style claim system. Terminology guidance requires clear separation between the user-facing mining experience and the actual technical implementation. Backend processes record the new balance and update the last-claim timestamp only after successful validation of the cooldown period. This structure supports consistent operation of the points system within the Telegram application environment.",
+                "evidence_ids": [
+                  "APXN-05",
+                  "APXN-07",
+                  "APXN-18"
+                ]
+              }
+            ]
+          },
+          {
+            "heading": "Balance Status and Application Participation",
+            "paragraphs": [
+              {
+                "text": "The APXN Points balance is an application participation balance. It must not be described as a bank deposit a guaranteed cash balance a guaranteed investment return or a currently withdrawable cryptocurrency balance. Token distribution conversion and withdrawal are separate future project stages that require their own official activation. The current application tracks APXN Points as an in-app participation balance. Status of the implemented claim mechanics is confirmed as active within the reviewed product version.",
+                "evidence_ids": [
+                  "APXN-06",
+                  "APXN-12",
+                  "APXN-17"
+                ]
+              },
+              {
+                "text": "Users accumulate an application participation balance through the mining-style claim system. The balance remains subject to the 12-hour cooldown enforced by server-side logic. Activation of any token-related features would occur through separate official project stages. The implemented status confirms that the current claim cycle and balance tracking operate as described in the application backend. All descriptions must stay within the defined participation context of the points system.",
+                "evidence_ids": [
+                  "APXN-06",
+                  "APXN-12",
+                  "APXN-17"
+                ]
+              }
+            ]
+          }
+        ],
+        "faq": [
+          {
+            "question": "What is the cooldown period for an APXN Points claim?",
+            "answer": "A normal APXN Points mining claim has a 12-hour cooldown represented in the database logic as 43,200 seconds. Requests made before the cooldown expires do not receive a new reward. The API can return the remaining retry time so the interface can show when the next claim becomes available. The current optimized claim RPC keeps the 12-hour cooldown and performs an authoritative re-check under a row lock before granting a reward.",
+            "evidence_ids": [
+              "APXN-01",
+              "APXN-02"
+            ]
+          },
+          {
+            "question": "How is the reward amount for each claim determined?",
+            "answer": "The reward formula is based on elapsed seconds multiplied by the total mining rate. The total mining rate begins with the user's base mining rate of 0.00025 points per second and can include active-referral bonuses. The server-side claim logic uses the effective rate when calculating the amount credited after an eligible claim. The resulting APXN Points are added to the existing balance and the successful claim time becomes the new last-claim timestamp.",
+            "evidence_ids": [
+              "APXN-03",
+              "APXN-04"
+            ]
+          },
+          {
+            "question": "How should the APXN Points balance be described to users?",
+            "answer": "The APXN Points balance is an application participation balance. Editorial content may use phrases such as APXN Points mining experience or mining-style claim system when writing for users. Technical explanations should immediately clarify that the system calculates and records points in the application backend rather than performing proof-of-work blockchain mining. It must not be described as a bank deposit or guaranteed cash balance.",
+            "evidence_ids": [
+              "APXN-05",
+              "APXN-06"
+            ]
+          }
+        ],
+        "conclusion": {
+          "text": "The 12-hour APXN Points claim cycle relies on a cooldown of 43,200 seconds and a reward formula of elapsed seconds multiplied by total mining rate that starts at the base rate of 0.00025 points per second. Server-side logic performs re-checks to protect balances and applies any active-referral adjustments to the effective rate. The balance remains an application participation balance and the mechanics are current implemented product features rather than permanent promises. All descriptions must follow the terminology and status details provided in the approved evidence.",
+          "evidence_ids": [
+            "APXN-01",
+            "APXN-02",
+            "APXN-03",
+            "APXN-04"
+          ]
+        }
+      },
+      "verified_against_knowledge": true
     }
   ],
   "generation_queue": [
@@ -5512,7 +5750,7 @@
       "priority": 27,
       "topic": "How the 12-Hour APXN Points Claim Cycle Works",
       "category": "APXN Guides",
-      "status": "waiting",
+      "status": "ready",
       "source": "topic_bank",
       "topic_bank_id": "bank-002",
       "language": "en",
@@ -5522,7 +5760,9 @@
       "knowledge_sections": [
         "implemented_product_facts.points_mining"
       ],
-      "auto_publish_allowed": true
+      "auto_publish_allowed": true,
+      "article_id": "apxn-024",
+      "generated_at": "2026-11-30"
     },
     {
       "priority": 28,
@@ -5558,17 +5798,17 @@
     }
   ],
   "automation_state": {
-    "last_generated_article": "apxn-023",
+    "last_generated_article": "apxn-024",
     "last_published_article": "apxn-011",
     "next_queue_priority": 8,
     "automatic_generation": true,
     "automatic_publishing": false,
     "topic_planner": {
-      "last_run": "2026-11-28",
+      "last_run": "2026-11-30",
       "added_topics": 0,
       "added_topic_ids": [],
       "added_categories": [],
-      "waiting_topics_after_run": 9,
+      "waiting_topics_after_run": 8,
       "minimum_waiting_topics": 6,
       "target_waiting_topics": 12,
       "category_load_after_run": {
@@ -5578,7 +5818,7 @@
         "BSC": 2,
         "Security": 5,
         "Education": 1,
-        "Development": 3
+        "Development": 2
       }
     }
   }

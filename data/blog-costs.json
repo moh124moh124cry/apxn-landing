@@ -1899,10 +1899,28 @@
           "web_source_count": 0,
           "cost_in_usd_ticks": 151243500,
           "cost_usd": 0.01512435
+        },
+        {
+          "date": "2026-11-30",
+          "response_id": "de0c3f5f-b657-4a7c-ab23-eb74d2fc36d4",
+          "model": "grok-4.3",
+          "topic": "How the 12-Hour APXN Points Claim Cycle Works",
+          "article_slug": "how-the-12-hour-apxn-points-claim-cycle-works",
+          "stage": "research_packet_writing",
+          "input_tokens": 4491,
+          "cached_input_tokens": 128,
+          "output_tokens": 2892,
+          "reasoning_tokens": 523,
+          "total_tokens": 7383,
+          "server_side_tools_used": 0,
+          "web_research_enabled": false,
+          "web_source_count": 0,
+          "cost_in_usd_ticks": 127093500,
+          "cost_usd": 0.01270935
         }
       ],
-      "total_cost_usd": 0.02784495
+      "total_cost_usd": 0.0405543
     }
   },
-  "last_updated": "2026-11-28"
+  "last_updated": "2026-11-30"
 }
