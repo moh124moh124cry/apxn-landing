@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "language": "en",
-  "last_updated": "2026-11-21",
+  "last_updated": "2026-12-03",
   "purpose": "Editorially controlled topic bank for automated APXN Blog publishing, designed to support high-quality, original, policy-conscious content.",
   "rules": {
     "english_only": true,
@@ -666,6 +666,22 @@
       "article_slug": "apex-network-apxn-official-bscscan-verification-smart-contract-details-and-100-million-tok",
       "generated_at": "2026-11-19",
       "published_at": "2026-11-19"
+    },
+    {
+      "id": "bank-admin-f0c2df6d1477",
+      "topic": "APXN Project News: 🚀💚 APEX NETWORK | How to Earn APXN Points (f0c2df6d1477)",
+      "category": "APXN News",
+      "risk": "safe",
+      "status": "queued",
+      "source": "admin_editorial_submission",
+      "content_mode": "apxn",
+      "source_profile": null,
+      "knowledge_sections": [
+        "editorial_submissions.submission_1de0d39620979923.evidence"
+      ],
+      "auto_publish_allowed": true,
+      "editorial_guard": "Use only the administrator-submitted APXN information. Do not invent implementation details. Do not present a discussion, proposal or roadmap decision as an already implemented feature unless the submitted material explicitly confirms implementation. Do not promise token value, profit, listing or withdrawal.",
+      "queued_at": "2026-12-03"
     }
   ],
   "planner_state": {

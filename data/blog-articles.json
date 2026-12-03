@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-11-21",
+  "last_updated": "2026-12-03",
   "default_language": "en",
   "stats": {
     "total_articles": 19,
@@ -4775,6 +4775,23 @@
       "source_profile": "testnet_mainnet",
       "knowledge_sections": [],
       "auto_publish_allowed": true
+    },
+    {
+      "priority": 7,
+      "topic": "APXN Project News: 🚀💚 APEX NETWORK | How to Earn APXN Points (f0c2df6d1477)",
+      "category": "APXN News",
+      "status": "waiting",
+      "source": "admin_editorial_submission",
+      "topic_bank_id": "bank-admin-f0c2df6d1477",
+      "language": "en",
+      "queued_at": "2026-12-03",
+      "content_mode": "apxn",
+      "source_profile": null,
+      "knowledge_sections": [
+        "editorial_submissions.submission_1de0d39620979923.evidence"
+      ],
+      "auto_publish_allowed": true,
+      "editorial_guard": "Use only the administrator-submitted APXN information. Do not invent implementation details. Do not present a discussion, proposal or roadmap decision as an already implemented feature unless the submitted material explicitly confirms implementation. Do not promise token value, profit, listing or withdrawal."
     }
   ],
   "automation_state": {
