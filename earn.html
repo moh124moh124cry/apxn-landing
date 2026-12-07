@@ -988,7 +988,7 @@
                         APXN Points are not currently an on-chain token balance.
                         Final allocation, distribution and conversion rules will
                         be announced officially before withdrawals are activated.
-                        No fixed conversion rate is active today. These website tasks (50 or 100 APXN Points per eligible task) are separate from the planned APXN Membership &amp; Loyalty KYC completion reward of 20,000 verified APXN Points. The planned KYC program requires completion of its own tasks and the stated Telegram Stars payment. The first 10,000 qualifying Badge holders also have a limited planned 100 APXN allocation, targeted for claim in Q2 2027.
+                        No fixed conversion rate is active today. These website activities (100 APXN Points per eligible activity) are separate from the planned APXN Membership &amp; Loyalty KYC completion reward of 20,000 verified APXN Points. The planned KYC program requires completion of its own tasks and the stated Telegram Stars payment. The first 10,000 qualifying Badge holders also have a limited planned 100 APXN allocation, targeted for claim in Q2 2027.
                     </p>
                 </div>
             </div>
@@ -1050,81 +1050,7 @@
 
 
         <section
-            class="mb-8"
-        >
-            <div
-                class="grid grid-cols-2 gap-3 max-w-2xl mx-auto"
-            >
-                <button
-                    type="button"
-                    id="tasks-tab"
-                    class="tab-btn active px-4"
-                    onclick="showTab('task')"
-                >
-                    ⚡ Tasks • 50 Points
-                </button>
-
-                <button
-                    type="button"
-                    id="join-tab"
-                    class="tab-btn px-4"
-                    onclick="showTab('join')"
-                >
-                    🤝 Join • 100 Points
-                </button>
-            </div>
-        </section>
-
-        <section
-            id="task-section"
-        >
-            <div
-                class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-5"
-            >
-                <div>
-                    <div
-                        class="text-[10px] uppercase tracking-[0.2em] text-yellow-500 font-black mb-1"
-                    >
-                        Tasks Branch
-                    </div>
-
-                    <h2
-                        class="text-2xl sm:text-3xl font-black"
-                    >
-                        Post & Content Tasks
-                    </h2>
-
-                    <p
-                        class="text-sm text-gray-500 mt-2"
-                    >
-                        Each available task rewards 50 APXN Points.
-                    </p>
-                </div>
-
-                <span
-                    class="reward-badge"
-                >
-                    +50 APXN POINTS
-                </span>
-            </div>
-
-            <div
-                id="task-grid"
-                class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5"
-            ></div>
-
-            <div
-                id="task-empty"
-                class="hidden-section rounded-2xl border border-slate-800 bg-slate-900/45 p-6 text-center text-sm text-gray-500"
-            >
-                No task links are active yet. The APXN team must configure the task links in the project
-                settings.
-            </div>
-        </section>
-
-        <section
             id="join-section"
-            class="hidden-section"
         >
             <div
                 class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-5"
@@ -1133,20 +1059,19 @@
                     <div
                         class="text-[10px] uppercase tracking-[0.2em] text-emerald-400 font-black mb-1"
                     >
-                        Join Branch
+                        Official Social Channels
                     </div>
 
                     <h2
                         class="text-2xl sm:text-3xl font-black"
                     >
-                        Join & Follow Activities
+                        Join, Follow & Subscribe
                     </h2>
 
                     <p
                         class="text-sm text-gray-500 mt-2"
                     >
-                        Each available join or follow activity rewards
-                        100 APXN Points.
+                        Earn 100 APXN Points once for each of the four official social activities. Maximum 400 APXN Points.
                     </p>
                 </div>
 
@@ -1166,8 +1091,7 @@
                 id="join-empty"
                 class="hidden-section rounded-2xl border border-slate-800 bg-slate-900/45 p-6 text-center text-sm text-gray-500"
             >
-                No join links are active yet. The APXN team must configure the join links in the project
-                settings.
+                Social activities are temporarily unavailable. Please refresh.
             </div>
         </section>
 
@@ -1331,48 +1255,6 @@
                 );
         }
 
-        function showTab(
-            category
-        ) {
-            const taskActive =
-                category ===
-                'task';
-
-            show(
-                'task-section',
-                taskActive
-                    ? 'block'
-                    : 'none'
-            );
-
-            show(
-                'join-section',
-                taskActive
-                    ? 'none'
-                    : 'block'
-            );
-
-            document
-                .getElementById(
-                    'tasks-tab'
-                )
-                .classList
-                .toggle(
-                    'active',
-                    taskActive
-                );
-
-            document
-                .getElementById(
-                    'join-tab'
-                )
-                .classList
-                .toggle(
-                    'active',
-                    !taskActive
-                );
-        }
-
         function openStorageKey(
             key,
             url
@@ -1423,98 +1305,24 @@
             }
         }
 
-        function iconForTask(
-            task
-        ) {
-            if (
-                task.key.includes(
-                    'x_'
-                ) ||
-                task.key.includes(
-                    'join_x'
-                )
-            ) {
-                return '𝕏';
-            }
-
-            if (
-                task.key.includes(
-                    'telegram'
-                )
-            ) {
-                return '✈';
-            }
-
-            if (
-                task.key.includes(
-                    'article'
-                )
-            ) {
-                return '▤';
-            }
-
-            if (
-                task.key.includes(
-                    'website'
-                )
-            ) {
-                return '⌂';
-            }
-
-            return '◆';
+        function iconForTask(task) {
+            if (task.key === 'join_x_network') return '𝕏';
+            if (task.key === 'join_youtube') return '▶';
+            return '✈';
         }
 
-        function descriptionForTask(
-            task
-        ) {
-            const descriptions = {
-                x_points_post:
-                    'Open the current APXN Points post and support the community activity.',
-
-                x_network_post:
-                    'Open the current Apex Network project post and complete the activity.',
-
-                telegram_post:
-                    'Open the current official Telegram post and view the update.',
-
-                article:
-                    'Open the current APXN article and read the official content.',
-
-                join_x_points:
-                    'Follow the official APXN Points account on X.',
-
-                join_x_network:
-                    'Follow the official Apex Network project account on X.',
-
-                join_telegram_channel:
-                    'Join the official APXN Telegram channel.',
-
-                join_telegram_group:
-                    'Join the official APXN community group.',
-
-                join_website:
-                    'Visit the official APXN website.'
-            };
-
-            return (
-                descriptions[
-                    task.key
-                ] ||
-                'Complete this APXN ecosystem activity.'
-            );
+        function descriptionForTask(task) {
+            return ({
+                join_telegram_channel: 'Join the official APXN Telegram channel.',
+                join_telegram_group: 'Join the official APXN community group.',
+                join_x_network: 'Follow the official Apex Network project account on X.',
+                join_youtube: 'Subscribe to the official Apex Network YouTube channel.'
+            })[task.key] || 'Complete this APXN social activity.';
         }
 
-        function openLabel(
-            task
-        ) {
-            if (
-                task.category ===
-                'join'
-            ) {
-                return 'Join / Follow ↗';
-            }
-
-            return 'Open Task ↗';
+        function openLabel(task) {
+            return task.key === 'join_youtube' ? 'Subscribe ↗' :
+                task.key === 'join_x_network' ? 'Follow ↗' : 'Join ↗';
         }
 
         function createTaskCard(
@@ -1724,86 +1532,13 @@
                         : `${formatNumber(totalRewards)} APXN`;
         }
 
-        function renderTasks(
-            tasks
-        ) {
-            currentTasks =
-                Array.isArray(
-                    tasks
-                )
-                    ? tasks
-                    : [];
-
-            const taskGrid =
-                document.getElementById(
-                    'task-grid'
-                );
-
-            const joinGrid =
-                document.getElementById(
-                    'join-grid'
-                );
-
-            taskGrid.innerHTML =
-                '';
-
-            joinGrid.innerHTML =
-                '';
-
-            const taskItems =
-                currentTasks
-                    .filter(
-                        (task) =>
-                            task.category ===
-                            'task'
-                    );
-
-            const joinItems =
-                currentTasks
-                    .filter(
-                        (task) =>
-                            task.category ===
-                            'join'
-                    );
-
-            for (
-                const task of
-                taskItems
-            ) {
-                taskGrid
-                    .appendChild(
-                        createTaskCard(
-                            task
-                        )
-                    );
-            }
-
-            for (
-                const task of
-                joinItems
-            ) {
-                joinGrid
-                    .appendChild(
-                        createTaskCard(
-                            task
-                        )
-                    );
-            }
-
-            show(
-                'task-empty',
-                taskItems.length
-                    ? 'none'
-                    : 'block'
-            );
-
-            show(
-                'join-empty',
-                joinItems.length
-                    ? 'none'
-                    : 'block'
-            );
-
+        function renderTasks(tasks) {
+            const allowed = new Set(['join_telegram_channel','join_telegram_group','join_x_network','join_youtube']);
+            currentTasks = Array.isArray(tasks) ? tasks.filter(task => allowed.has(task.key) && task.reward === 100) : [];
+            const joinGrid = document.getElementById('join-grid');
+            joinGrid.innerHTML = '';
+            for (const task of currentTasks) joinGrid.appendChild(createTaskCard(task));
+            show('join-empty', currentTasks.length ? 'none' : 'block');
             updateAvailableTotals();
         }
 
@@ -2232,10 +1967,6 @@
             .addEventListener(
                 'DOMContentLoaded',
                 async () => {
-                    showTab(
-                        'task'
-                    );
-
                     await Promise.all([
                         loadAccount(),
                         loadTasks()

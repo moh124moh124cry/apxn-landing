@@ -8,69 +8,10 @@ const SESSION_COOKIE =
     'apxn_dashboard_session';
 
 const TASK_SLOTS = [
-    {
-        key: 'x_points_post',
-        category: 'task',
-        title: 'APXN Points X Post',
-        reward: 50,
-        urlEnv: 'APXN_TASK_X_POINTS_URL'
-    },
-    {
-        key: 'x_network_post',
-        category: 'task',
-        title: 'Apex Network X Post',
-        reward: 50,
-        urlEnv: 'APXN_TASK_X_NETWORK_URL'
-    },
-    {
-        key: 'telegram_post',
-        category: 'task',
-        title: 'Telegram Post',
-        reward: 50,
-        urlEnv: 'APXN_TASK_TELEGRAM_URL'
-    },
-    {
-        key: 'article',
-        category: 'task',
-        title: 'APXN Article',
-        reward: 50,
-        urlEnv: 'APXN_TASK_ARTICLE_URL'
-    },
-    {
-        key: 'join_x_points',
-        category: 'join',
-        title: 'Follow APXN Points',
-        reward: 100,
-        urlEnv: 'APXN_JOIN_X_POINTS_URL'
-    },
-    {
-        key: 'join_x_network',
-        category: 'join',
-        title: 'Follow Apex Network',
-        reward: 100,
-        urlEnv: 'APXN_JOIN_X_NETWORK_URL'
-    },
-    {
-        key: 'join_telegram_channel',
-        category: 'join',
-        title: 'Join Telegram Channel',
-        reward: 100,
-        urlEnv: 'APXN_JOIN_TELEGRAM_CHANNEL_URL'
-    },
-    {
-        key: 'join_telegram_group',
-        category: 'join',
-        title: 'Join Telegram Group',
-        reward: 100,
-        urlEnv: 'APXN_JOIN_TELEGRAM_GROUP_URL'
-    },
-    {
-        key: 'join_website',
-        category: 'join',
-        title: 'Open APXN Website',
-        reward: 100,
-        urlEnv: 'APXN_JOIN_WEBSITE_URL'
-    }
+    { key: 'join_telegram_channel', category: 'join', title: 'Join Telegram Channel', reward: 100, url: 'https://t.me/ApexMiner_Official' },
+    { key: 'join_telegram_group', category: 'join', title: 'Join Telegram Group', reward: 100, url: 'https://t.me/ApexMinerGroup' },
+    { key: 'join_x_network', category: 'join', title: 'Follow Apex Network on X', reward: 100, url: 'https://x.com/ApexNetworkApp' },
+    { key: 'join_youtube', category: 'join', title: 'Subscribe to YouTube', reward: 100, url: 'https://youtube.com/@apexnetwork-b5f' }
 ];
 
 function noStore(res) {
@@ -471,11 +412,7 @@ function resolveSlot(
     slot
 ) {
     const url =
-        normalizeUrl(
-            cleanEnv(
-                slot.urlEnv
-            )
-        );
+        normalizeUrl(slot.url);
 
     if (!url) {
         return null;
