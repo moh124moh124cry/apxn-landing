@@ -270,6 +270,32 @@
         ]
     }
     </script>
+    <style>
+        .guide-nav { color:#ffe394; border-color:#906d32; }
+        .apxn-guide-card {
+            scroll-margin-top:6rem;
+            display:grid;
+            grid-template-columns:minmax(0,1fr) 5.25rem;
+            gap:1rem;
+            align-items:center;
+            padding:1rem;
+            border:1px solid #647398;
+            border-radius:1.125rem;
+            background:radial-gradient(ellipse at 100% 0%,#2a355d,transparent 70%),#111a2f;
+        }
+        .apxn-guide-label { color:#ffe090; letter-spacing:.14em; font-size:.67rem; font-weight:850; margin-bottom:.28rem; }
+        .apxn-guide-card h2 { color:#fff; font-size:clamp(1.22rem,4vw,1.9rem); font-weight:900; letter-spacing:-.025em; line-height:1.1; }
+        .apxn-guide-summary { color:#c3cfe6; margin:.45rem 0 .65rem; font-size:.88rem; }
+        .apxn-guide-topics { list-style:none; display:flex; gap:.35rem; flex-wrap:wrap; padding:0; margin:0 0 .85rem; }
+        .apxn-guide-topics li { color:#cfdbf0; background:#203253; border-radius:.3rem; padding:.15rem .38rem; font-size:.72rem; }
+        .apxn-guide-cta { display:inline-flex; align-items:center; gap:.65rem; padding:.5rem .7rem; color:#ffebaf; border:1px solid #656c90; border-radius:.55rem; background:#2b3152; font-size:.83rem; font-weight:820; line-height:1.25; min-height:2.75rem; }
+        .apxn-guide-cta:hover { background:#343e67; }
+        .apxn-guide-cta:focus-visible,.guide-nav:focus-visible { outline:2px solid #ffdd78; outline-offset:3px; }
+        .apxn-guide-thumb { border:1px solid #7383a7; border-radius:.65rem; overflow:hidden; }
+        .apxn-guide-thumb img { width:100%; height:auto; display:block; }
+        @media (max-width:374px) { .apxn-guide-card { grid-template-columns:minmax(0,1fr) 3.45rem; gap:.45rem; padding:.75rem; } }
+        @media (min-width:640px) { .apxn-guide-card { padding:1.25rem 1.5rem; } }
+    </style>
 </head>
 
 <body class="bg-slate-950 text-white font-sans overflow-x-hidden selection:bg-yellow-500 selection:text-slate-950">
@@ -297,6 +323,7 @@
                     <a href="#token" class="nav-3d text-xs">Token</a>
                     <a href="#roadmap" class="nav-3d text-xs">Roadmap</a>
                     <a href="blog/" class="nav-3d text-xs">Blog</a>
+                    <a href="#how-it-works" class="nav-3d text-xs guide-nav">How It Works</a>
                     <a href="earn.html" class="nav-3d text-xs">🪙 Earn APXN Points</a>
                     <a href="dashboard.html" class="nav-3d primary text-xs">My Dashboard</a>
                 </div>
@@ -346,6 +373,17 @@
                     </span>
                 </a>
             </div>
+
+            <section id="how-it-works" aria-labelledby="how-it-works-title" class="apxn-guide-card max-w-2xl mx-auto text-left mb-9">
+                <div>
+                    <p class="apxn-guide-label">TELEGRAM MINI APP GUIDE</p>
+                    <h2 id="how-it-works-title">How the APXN Mini App Works</h2>
+                    <p class="apxn-guide-summary">Learn where to tap and what happens next, with annotated app screenshots and official videos.</p>
+                    <ul class="apxn-guide-topics" aria-label="Example topics"><li>Mining</li><li>Daily Tasks</li><li>Referrals</li></ul>
+                    <a class="apxn-guide-cta" href="/app-guide/">Explore the App Guide <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="apxn-guide-thumb"><img src="/app-guide/check-in-preview.jpg" width="313" height="513" alt="Daily Check-In card from the APXN Telegram Mini App" loading="lazy"></div>
+            </section>
 
             <p class="text-gray-400 text-base sm:text-lg md:text-xl leading-relaxed max-w-4xl mx-auto mb-10">
                 Apex Network brings together the APXN Points community experience and the wider blockchain project under one official website, while keeping each part clearly separated for users, future eligibility, distribution and withdrawal stages.
@@ -999,12 +1037,3 @@
     </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-

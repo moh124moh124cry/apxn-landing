@@ -284,6 +284,13 @@ async function build() {
     ROOT_SPECIAL_FILES
   );
 
+  // APXN Mini App guide and its public artwork.
+  await copyAllowedFiles(
+    join(ROOT, "app-guide"),
+    join(OUTPUT, "app-guide"),
+    new Set([".html", ".jpg"])
+  );
+
   // Public blog homepage.
   await copyAllowedFiles(
     join(ROOT, "blog"),
