@@ -82,7 +82,9 @@ function telegramIdFromSession(request, env) {
 
 function taskClaimId(task) {
   // Match the original makeClaimKey() in api/earn-tasks.js.
-  const canonicalUrl = new URL(task.url).toString();
+  const canonicalUrl = task.key === 'join_youtube'
+    ? 'https://youtube.com/@apexnetwork-b5f'
+    : new URL(task.url).toString();
   const hash = createHash("sha256")
     .update(canonicalUrl, "utf8")
     .digest("hex")

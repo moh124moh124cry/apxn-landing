@@ -11,7 +11,7 @@ const TASK_SLOTS = [
     { key: 'join_telegram_channel', category: 'join', title: 'Join Telegram Channel', reward: 100, url: 'https://t.me/ApexMiner_Official' },
     { key: 'join_telegram_group', category: 'join', title: 'Join Telegram Group', reward: 100, url: 'https://t.me/ApexMinerGroup' },
     { key: 'join_x_network', category: 'join', title: 'Follow Apex Network on X', reward: 100, url: 'https://x.com/ApexNetworkApp' },
-    { key: 'join_youtube', category: 'join', title: 'Subscribe to YouTube', reward: 100, url: 'https://youtube.com/@apexnetwork-b5f' }
+    { key: 'join_youtube', category: 'join', title: 'Subscribe to YouTube', reward: 100, url: 'https://www.youtube.com/channel/UC5RJYjoLvuviCRlk3bUzXUg' }
 ];
 
 function noStore(res) {
@@ -389,6 +389,8 @@ function makeClaimKey(
     slot,
     url
 ) {
+    // Preserve historical one-time YouTube claims even when the public channel link changes.
+    if (slot.key === 'join_youtube') url = 'https://youtube.com/@apexnetwork-b5f';
     const urlHash =
         createHash(
             'sha256'
