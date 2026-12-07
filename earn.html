@@ -871,6 +871,7 @@
                             Use the same Telegram identity connected to
                             My APXN Dashboard.
                         </p>
+                        <p id="earn-login-error" role="status" class="hidden-section text-sm text-amber-300 mt-2"></p>
                     </div>
 
                     <div
@@ -933,7 +934,7 @@
 
                     <a
                         id="login-button"
-                        href="/api/dashboard-login"
+                        href="/api/dashboard-login?from=earn"
                         class="hidden-section claim-btn"
                     >
                         Continue with Telegram
@@ -1967,6 +1968,12 @@
             .addEventListener(
                 'DOMContentLoaded',
                 async () => {
+                    const loginParams = new URLSearchParams(window.location.search);
+                    if (loginParams.has('error')) {
+                        const notice = document.getElementById('earn-login-error');
+                        notice.textContent = 'Telegram sign-in was not completed. Please try again.';
+                        show('earn-login-error', 'block');
+                    }
                     await Promise.all([
                         loadAccount(),
                         loadTasks()

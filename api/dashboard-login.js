@@ -312,9 +312,17 @@ function clearAuthCookies(
 }
 
 
+// Only fixed internal destinations are permitted; never redirect to a supplied URL.
+function loginDestination(state) {
+    return typeof state === 'string' && state.startsWith('earn.')
+        ? '/earn.html'
+        : '/dashboard.html';
+}
+
 function dashboardError(
     res,
-    error
+    error,
+    destination = '/dashboard.html'
 ) {
     clearAuthCookies(
         res
@@ -322,7 +330,7 @@ function dashboardError(
 
     return redirect(
         res,
-        `/dashboard.html?error=${encodeURIComponent(
+        `${destination}?error=${encodeURIComponent(
             error
         )}`
     );
@@ -331,10 +339,11 @@ function dashboardError(
 
 function startLogin(
     res,
-    config
+    config,
+    fromEarn = false
 ) {
     const state =
-        randomValue(32);
+        (fromEarn ? 'earn.' : 'dashboard.') + randomValue(32);
 
     const verifier =
         randomValue(64);
@@ -1006,6 +1015,7 @@ async function finishLogin(
         cookies[
             STATE_COOKIE
         ] || '';
+    const destination = loginDestination(storedState);
 
 
     const verifier =
@@ -1022,7 +1032,8 @@ async function finishLogin(
     ) {
         return dashboardError(
             res,
-            'missing_login_data'
+            'missing_login_data',
+            destination
         );
     }
 
@@ -1035,7 +1046,8 @@ async function finishLogin(
     ) {
         return dashboardError(
             res,
-            'invalid_login_state'
+            'invalid_login_state',
+            destination
         );
     }
 
@@ -1083,7 +1095,7 @@ async function finishLogin(
 
         return redirect(
             res,
-            '/dashboard.html?login=success'
+            `${destination}?login=success`
         );
 
     } catch (error) {
@@ -1096,7 +1108,8 @@ async function finishLogin(
 
         return dashboardError(
             res,
-            'telegram_login_failed'
+            'telegram_login_failed',
+            destination
         );
     }
 }
@@ -1151,7 +1164,8 @@ export default async function handler(
     ) {
         return dashboardError(
             res,
-            'telegram_authorization_cancelled'
+            'telegram_authorization_cancelled',
+            loginDestination(parseCookies(req)[STATE_COOKIE])
         );
     }
 
@@ -1171,7 +1185,8 @@ export default async function handler(
 
     return startLogin(
         res,
-        config
+        config,
+        req.query?.from === 'earn'
     );
 }
 
