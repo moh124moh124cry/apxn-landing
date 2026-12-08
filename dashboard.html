@@ -1206,6 +1206,7 @@
                 }
 
                 populateDashboard(data);
+                lastWalletSyncAt = Date.now();
                 showSection('dashboard');
 
             } catch (error) {
@@ -1245,18 +1246,23 @@
 
         // Keep an open Dashboard in sync when the user saves a wallet in Telegram.
         // The existing authenticated dashboard API remains the only data source.
+        const WALLET_SYNC_MIN_INTERVAL_MS = 10000;
+        let lastWalletSyncAt = 0;
         let walletSyncInProgress = false;
 
         async function refreshBscWalletOnDashboard() {
+            const now = Date.now();
             if (walletSyncInProgress ||
+                now - lastWalletSyncAt < WALLET_SYNC_MIN_INTERVAL_MS ||
                 document.visibilityState !== 'visible' ||
                 sections.dashboard?.style.display !== 'block') {
                 return;
             }
 
             walletSyncInProgress = true;
+            lastWalletSyncAt = now;
             try {
-                const response = await fetch('/api/dashboard-data', {
+                const response = await fetch('/api/dashboard-data?view=wallet', {
                     method: 'GET',
                     credentials: 'same-origin',
                     headers: { Accept: 'application/json' },
@@ -1268,8 +1274,8 @@
                 }
                 if (!response.ok) return;
                 const data = await response.json();
-                if (data?.miningAccount !== false && data?.user) {
-                    populateBscWallet(data?.wallet || null);
+                if (data && Object.hasOwn(data, 'wallet')) {
+                    populateBscWallet(data.wallet);
                 }
             } catch (error) {
                 // Keep the last valid wallet display on a temporary network error.

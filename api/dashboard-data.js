@@ -1088,6 +1088,12 @@ export default async function handler(
     }
 
     try {
+        // Wallet synchronization uses the same verified session and formatter as the full dashboard.
+        if (req.query?.view === 'wallet') {
+            const wallet = await getUserWallet(config, session.telegramId);
+            return json(res, 200, { wallet: publicWallet(wallet) });
+        }
+
         const user =
             await getMiningUser(
                 config,
