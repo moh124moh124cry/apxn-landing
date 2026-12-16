@@ -35,11 +35,6 @@ const SITE_MODE =
     .trim()
     .toLowerCase();
 
-// Official Monetag In-Page Push tag for apxn.network.
-// Configure the website advertisement only here.
-const MONETAG_SCRIPT =
-  `<script data-cfasync="false">(function(s){s.dataset.zone='11803833',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>`;
-
 const ROOT_EXTENSIONS = new Set([
   ".html",
   ".css",
@@ -174,61 +169,23 @@ function removeOldAdSenseLoader(html) {
   );
 }
 
-// Insert the exact Monetag tag immediately after <head> once.
-// Existing identical tags are normalized to one copy.
-function addMonetagToHtml(html, filePath) {
-  const cleaned = removeOldAdSenseLoader(html)
-    .split(MONETAG_SCRIPT).join("");
-
-  // Do not silently add a second loader if a different copy of the
-  // same website ad has been introduced into a source page.
-  const scriptTags = cleaned.match(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi) || [];
-  if (scriptTags.some((tag) => /nap5k\.com\/tag\.min\.js|\b11803833\b/i.test(tag))) {
-    throw new Error(`Unexpected existing Monetag tag in ${filePath}. Keep the tag only in the build script.`);
-  }
-
-  if (!/<head\b[^>]*>/i.test(cleaned)) {
-    throw new Error(`Missing <head> in public page: ${filePath}`);
-  }
-
-  return cleaned.replace(
-    /<head\b[^>]*>/i,
-    (openingTag) => `${openingTag}\n    ${MONETAG_SCRIPT}`
-  );
-}
-
-async function addMonetagToPublicPages(directory, isRoot = false) {
-  let count = 0;
-  const entries = await readdir(directory, {
-    withFileTypes: true
-  });
-
+// Preserve the legacy AdSense cleanup without adding a replacement ad.
+async function stripLegacyAdsFromPublicPages(directory, isRoot = false) {
+  const entries = await readdir(directory, { withFileTypes: true });
   for (const entry of entries) {
     const fullPath = join(directory, entry.name);
-
     if (entry.isDirectory()) {
-      // Never run publisher ads on the private admin interface.
       if (isRoot && entry.name === "blog-admin") continue;
-      count += await addMonetagToPublicPages(fullPath);
+      await stripLegacyAdsFromPublicPages(fullPath);
       continue;
     }
-
-    if (!entry.isFile() || extname(entry.name).toLowerCase() !== ".html") {
-      continue;
-    }
-
-    // Do not load third-party advertisements in the account dashboard.
+    if (!entry.isFile() || extname(entry.name).toLowerCase() !== ".html") continue;
     if (isRoot && entry.name === "dashboard.html") continue;
 
     const original = await readFile(fullPath, "utf8");
-    const updated = addMonetagToHtml(original, fullPath);
-    if (updated !== original) {
-      await writeFile(fullPath, updated, "utf8");
-    }
-    count += 1;
+    const updated = removeOldAdSenseLoader(original);
+    if (updated !== original) await writeFile(fullPath, updated, "utf8");
   }
-
-  return count;
 }
 
 // Stop publishing the old Google seller record, if an ads.txt source
@@ -336,14 +293,9 @@ async function build() {
     await prepareProductionAssets();
   }
 
-  // Cloudflare serves .cloudflare-static as assets, so the script
-  // must be added during this build rather than in the Worker.
-  const publicPageCount = await addMonetagToPublicPages(OUTPUT, true);
+  await stripLegacyAdsFromPublicPages(OUTPUT, true);
   await removeOldAdSenseRecord();
 
-  console.log(
-    `Monetag In-Page Push added to ${publicPageCount} public HTML pages.`
-  );
   console.log(
     "APXN public assets prepared successfully."
   );
