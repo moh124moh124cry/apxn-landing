@@ -100,6 +100,31 @@
             pointer-events: none;
             z-index: 0;
         }
+
+        /* Allow the text column to shrink inside the card on narrow screens. */
+        .disclaimer-cards article > .flex > [aria-hidden="true"] {
+            flex-shrink: 0;
+        }
+
+        .disclaimer-cards article > .flex > :last-child {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 480px) {
+            .disclaimer-cards {
+                padding-inline: 1rem;
+            }
+
+            .disclaimer-cards article {
+                padding: 1.125rem;
+            }
+
+            .disclaimer-cards article > .flex {
+                flex-direction: column;
+                gap: 0.625rem;
+            }
+        }
     </style>
 </head>
 
@@ -264,7 +289,7 @@
         </section>
 
         <!-- Disclaimer Content -->
-        <section class="px-6 pb-20">
+        <section class="disclaimer-cards px-6 pb-20">
             <div class="max-w-5xl mx-auto space-y-6">
 
                 <!-- APXN Points -->
