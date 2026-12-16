@@ -285,6 +285,7 @@ async function build() {
   );
 
   // Public Meme Coins pages and approved collection artwork only.
+  await copyAllowedFiles(join(ROOT, "meme-coins", "bcarrot"), join(OUTPUT, "meme-coins", "bcarrot"), new Set([".html"]));
   await copyAllowedFiles(join(ROOT, "meme-coins"), join(OUTPUT, "meme-coins"), new Set([".html", ".css", ".js"]));
   await copyAllowedFiles(join(ROOT, "assets"), join(OUTPUT, "assets"), new Set(), new Set(["bitten-vegetables-icon.webp"]));
   await copyAllowedFiles(join(ROOT, "assets", "bitten-vegetables"), join(OUTPUT, "assets", "bitten-vegetables"), new Set([".webp"]));
