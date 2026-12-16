@@ -284,6 +284,11 @@ async function build() {
     ROOT_SPECIAL_FILES
   );
 
+  // Public Meme Coins pages and approved collection artwork only.
+  await copyAllowedFiles(join(ROOT, "meme-coins"), join(OUTPUT, "meme-coins"), new Set([".html", ".css", ".js"]));
+  await copyAllowedFiles(join(ROOT, "assets"), join(OUTPUT, "assets"), new Set(), new Set(["bitten-vegetables-icon.webp"]));
+  await copyAllowedFiles(join(ROOT, "assets", "bitten-vegetables"), join(OUTPUT, "assets", "bitten-vegetables"), new Set([".webp"]));
+
   // APXN Mini App guide and its public artwork.
   await copyAllowedFiles(
     join(ROOT, "app-guide"),
