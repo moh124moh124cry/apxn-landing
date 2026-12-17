@@ -132,6 +132,50 @@
                 inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
+        .meme-nav { position: relative; }
+        .meme-nav[open] { z-index: 2; }
+        .meme-nav-trigger {
+            display: flex;
+            gap: .375rem;
+            cursor: pointer;
+            list-style: none;
+            color: #fde047;
+            border-color: #906d32;
+        }
+        .meme-nav-trigger::marker { content: ""; }
+        .meme-nav-trigger::-webkit-details-marker { display: none; }
+        .meme-nav-trigger img { border-radius: 50%; }
+        .meme-nav[open] .meme-nav-trigger svg { transform: rotate(180deg); }
+        .meme-nav-panel { margin-top: .625rem; }
+        .meme-nav-link {
+            display: flex;
+            flex-direction: column;
+            gap: .2rem;
+            padding-block: .65rem;
+            text-align: center;
+        }
+        .meme-nav-link [lang="ar"] { color: #fcd34d; }
+        .meme-nav :focus-visible { outline: 2px solid #fde047; outline-offset: 3px; }
+
+        @media (min-width: 1024px) {
+            .meme-nav-panel {
+                position: absolute;
+                top: 100%;
+                inset-inline-end: 0;
+                width: max-content;
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 1023px) {
+            #nav-menu {
+                max-height: calc(100vh - 5.5rem);
+                max-height: calc(100dvh - 5.5rem);
+                overflow-y: auto;
+            }
+            .meme-nav-panel { margin-inline-start: .75rem; }
+        }
+
         .nav-3d.primary {
             color: #020617;
             border-color: rgba(253, 224, 71, 0.85);
@@ -322,7 +366,19 @@
                     <a href="#status" class="nav-3d text-xs">Status</a>
                     <a href="#token" class="nav-3d text-xs">Token</a>
                     <a href="#roadmap" class="nav-3d text-xs">Roadmap</a>
-                    <a href="/meme-coins/" class="nav-3d text-xs" style="color:#fde047;border-color:#906d32"><img src="/assets/bitten-vegetables-icon.webp" alt="" width="22" height="22" style="border-radius:50%;margin-right:6px">Meme Coins</a>
+                    <details class="meme-nav" id="meme-coins-menu">
+                        <summary class="nav-3d text-xs meme-nav-trigger">
+                            <img src="/assets/bitten-vegetables-icon.webp" alt="" width="22" height="22">
+                            Meme Coins
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </summary>
+                        <div class="meme-nav-panel">
+                            <a href="/meme-coins/" class="nav-3d text-xs meme-nav-link">
+                                <span>Bitten Vegetables Collection</span>
+                                <span lang="ar" dir="rtl">مجموعة الخضروات المقضومة</span>
+                            </a>
+                        </div>
+                    </details>
                     <a href="blog/" class="nav-3d text-xs">Blog</a>
                     <a href="#how-it-works" class="nav-3d text-xs guide-nav">How It Works</a>
                     <a href="earn.html" class="nav-3d text-xs">🪙 Earn APXN Points</a>
@@ -969,6 +1025,20 @@
     </footer>
 
     <script>
+        const memeNav = document.getElementById('meme-coins-menu');
+
+        document.addEventListener('click', (event) => {
+            if (memeNav.open && !memeNav.contains(event.target)) memeNav.open = false;
+        });
+
+        memeNav.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && memeNav.open) {
+                event.preventDefault();
+                memeNav.open = false;
+                memeNav.querySelector('summary').focus();
+            }
+        });
+
         function toggleMenu() {
             const menu = document.getElementById('nav-menu');
             const button = document.getElementById('menu-button');
@@ -1008,6 +1078,7 @@
                     'shadow-2xl'
                 );
                 button.setAttribute('aria-expanded', 'false');
+                memeNav.open = false;
             }
         }
 
