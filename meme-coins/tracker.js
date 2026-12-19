@@ -14,6 +14,30 @@ function validBase58(s,bytes){
 }
 const validAddress=s=>validBase58(s,32), validSignature=s=>validBase58(s,64);
 const shorten=s=>s.length>16?s.slice(0,6)+"…"+s.slice(-6):s;
+// Standard associated token accounts can be found locally even when RPC discovery is restricted.
+const TOKEN_PROGRAM="TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
+const TOKEN_2022="TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";
+const ATA_PROGRAM="ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL";
+function unbase58(s){let n=0n;for(const c of s)n=n*58n+BigInt(ALPHABET.indexOf(c));const a=new Uint8Array(32);for(let i=31;i>=0;i--){a[i]=Number(n&255n);n>>=8n;}return a;}
+function base58(a){let n=0n;for(const x of a)n=n*256n+BigInt(x);let s="";while(n){s=ALPHABET[Number(n%58n)]+s;n/=58n;}for(const x of a){if(x)break;s="1"+s;}return s;}
+const FIELD=(1n<<255n)-19n,mod=n=>(n%FIELD+FIELD)%FIELD;
+function pow(n,k){let r=1n;n=mod(n);while(k){if(k&1n)r=mod(r*n);n=mod(n*n);k>>=1n;}return r;}
+const D=mod(-121665n*pow(121666n,FIELD-2n));
+function onCurve(bytes){
+ let y=0n;for(let i=31;i>=0;i--)y=(y<<8n)+BigInt(i===31?bytes[i]&127:bytes[i]);
+ if(y>=FIELD)return false;
+ const ys=mod(y*y),den=mod(D*ys+1n);if(!den)return false;
+ const x2=mod((ys-1n)*pow(den,FIELD-2n));
+ return x2===0n||pow(x2,(FIELD-1n)/2n)===1n;
+}
+async function associatedAccount(wallet,mint,program){
+ const seeds=[unbase58(wallet),unbase58(program),unbase58(mint)],pid=unbase58(ATA_PROGRAM),suffix=new TextEncoder().encode("ProgramDerivedAddress");
+ const bytes=new Uint8Array(32*4+1+suffix.length);
+ seeds.forEach((v,i)=>bytes.set(v,i*32));bytes.set(pid,97);bytes.set(suffix,129);
+ for(let bump=255;bump>=0;bump--){bytes[96]=bump;const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));if(!onCurve(hash))return base58(hash);}
+ throw Error("No associated account");
+}
+
 const keyString=k=>typeof k==="string"?k:k?.pubkey;
 function integer(v){if(typeof v==="string"&&/^\d+$/.test(v))return BigInt(v);if(Number.isSafeInteger(v)&&v>=0)return BigInt(v);throw Error("Invalid balance");}
 function amount(n,decimals){
@@ -39,7 +63,7 @@ async function rpc(method,params){
   try{
    const res=await fetch(RPC[j],{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params}),signal:ctl.signal,credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer"});
    const json=await parseBounded(res);
-   if(json.error||!("result" in json))throw Error("RPC error");
+   if(json.error||!("result" in json)||(method==="getTransaction"&&json.result===null))throw Error("RPC error");
    preferred=j;return json.result;
   }catch(e){if(i===RPC.length-1)throw Error("Public Solana RPC is temporarily unavailable. Please try again.");}
   finally{clearTimeout(timer);}
@@ -215,18 +239,24 @@ async function search(event){
  const s={wallet,mint,accounts:new Set(),sources:[newSource(wallet)],seen:new Set(),counts:{buy:0,sell:0,transfer:0},scanned:0,shown:0,unavailable:0,discoveryWarning:""};
  session=s;progress(s);$("more").hidden=true;
  if(mint){
+  const addresses=new Set();
+  try{
+   const programs=mint===BCARROT?[TOKEN_2022]:[TOKEN_PROGRAM,TOKEN_2022];
+   for(const program of programs)addresses.add(await associatedAccount(wallet,mint,program));
+  }catch{}
   try{
    const response=await rpc("getTokenAccountsByOwner",[wallet,{mint},{encoding:"jsonParsed",commitment:"confirmed"}]);
    if(!Array.isArray(response?.value))throw Error("Missing token accounts");
-   const addresses=[...new Set(response.value.map(x=>x.pubkey).filter(validAddress))].filter(x=>x!==wallet);
-   if(addresses.length>MAX_TOKEN_ACCOUNTS)s.discoveryWarning="Token account scan is limited to six current accounts. Results may be incomplete.";
-   for(const address of addresses.slice(0,MAX_TOKEN_ACCOUNTS)){s.accounts.add(address);s.sources.push(newSource(address));}
-  }catch{s.discoveryWarning="Token-account discovery was unavailable. Only direct wallet history is included.";}
+   for(const x of response.value)if(validAddress(x.pubkey))addresses.add(x.pubkey);
+  }catch{s.discoveryWarning=addresses.size?"Standard associated token account included; additional token-account discovery unavailable.":"Token-account discovery unavailable. Only direct wallet history is included.";}
+  addresses.delete(wallet);
+  if(addresses.size>MAX_TOKEN_ACCOUNTS)s.discoveryWarning="Token account scan is limited to six addresses. Results may be incomplete.";
+  for(const address of [...addresses].slice(0,MAX_TOKEN_ACCOUNTS)){s.accounts.add(address);s.sources.push(newSource(address));}
  }
  await next(s);
 }
 function syncScope(){$("custom-wrap").hidden=$("scope").value!=="custom";}
-if(typeof document==="undefined"){globalThis.__trackerTest={validAddress,validSignature,amount,analyze,classification,selectedResult,pumpActions,BCARROT,WSOL};return;}
+if(typeof document==="undefined"){globalThis.__trackerTest={validAddress,validSignature,amount,analyze,classification,selectedResult,pumpActions,BCARROT,WSOL,associatedAccount,TOKEN_2022,TOKEN_PROGRAM};return;}
 if(new URLSearchParams(location.search).get("token")==="bcarrot")$("scope").value="bcarrot";
 syncScope();$("scope").addEventListener("change",syncScope);$("tracker-form").addEventListener("submit",search);$("more").addEventListener("click",()=>{if(session&&!busy)next(session);});$("search").disabled=false;
 })();
