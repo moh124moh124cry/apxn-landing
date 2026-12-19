@@ -1,4 +1,5 @@
 import { handleStats } from "./api/stats.mjs";
+import { handleBcarrotInsights } from "./api/bcarrot-insights.mjs";
 
 import {
   handleDashboardSession
@@ -37,8 +38,11 @@ import {
 } from "./api/blog-admin-manage.mjs";
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    // Public BCARROT read-only Solana analytics.
+    if (url.pathname === "/api/bcarrot-insights") return handleBcarrotInsights(request, ctx);
 
     // APXN public statistics API.
     if (url.pathname === "/api/stats") {
