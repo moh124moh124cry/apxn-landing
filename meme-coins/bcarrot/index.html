@@ -17,6 +17,32 @@
 .coin-dashboard .coin-contract .crypto-action{min-width:118px}
 .coin-dashboard #coin-favorite[aria-pressed="true"]{--action-bg:#ffce61;--action-fg:#352104;--action-border:#ffe09d}
 @media(max-width:720px){.coin-dashboard .coin-actions,.coin-dashboard .coin-more{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.coin-dashboard .coin-actions .action-primary{grid-column:1/-1;min-height:52px}.coin-dashboard .coin-contract .crypto-action{width:100%}.coin-dashboard .coin-actions .crypto-action,.coin-dashboard .coin-more .crypto-action{font-size:12px}}
+
+/* BCARROT purchase guide: a collectible paper sleeve, scoped to this page. */
+.bite-guide{--paper:#fff4df;--ink:#241c17;--rust:#a93513;--forest:#2e6240;position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(24px,5vw,52px);align-items:center;margin:0 0 22px;padding:clamp(22px,4.5vw,48px);border:1px solid #d69b59;border-radius:22px;background:radial-gradient(ellipse at 100% 0,#ffe4ba 0,transparent 60%),#fff4df;color:var(--ink);box-shadow:0 14px 38px #0005;color-scheme:light;overflow:hidden}
+.bite-guide::before{content:"";position:absolute;inset:7px;border:1px solid #a9693a33;border-radius:16px;pointer-events:none}
+.bite-guide-copy{min-width:0;position:relative}.bite-guide-kicker{display:flex;align-items:center;gap:8px;font:800 11px/1.5 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--forest);overflow-wrap:anywhere}
+.bite-guide h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,5vw,48px);letter-spacing:-.04em;line-height:1.04;margin:10px 0 13px;color:var(--ink)}
+.bite-guide-sub{font-size:14px;line-height:1.5;color:#695344;margin:0 0 17px!important}
+.bite-guide-steps{list-style:none;padding:0;margin:0 0 25px;border-top:1px solid #bfa58b}
+.bite-guide-steps li{display:grid;grid-template-columns:31px minmax(0,1fr);gap:11px;align-items:start;padding:12px 0;border-bottom:1px solid #e0ccb5;font-size:clamp(14px,2.2vw,16px);line-height:1.55;color:#524337}
+.bite-guide-steps li strong{color:var(--ink);font-weight:850}
+.bite-guide-steps .step-no{font:800 14px/1.65 ui-monospace,monospace;letter-spacing:.05em;color:var(--rust)}
+.bite-guide-actions{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.8fr) 50px;gap:9px;align-items:stretch}
+.bite-guide-actions a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:9px 10px;min-width:0;gap:5px;font-size:13px;font-weight:900;letter-spacing:.035em;line-height:1.25;text-decoration:none;transition:filter .2s ease}
+.bite-guide-actions a:hover{filter:brightness(1.07)}.bite-guide-actions a:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+.bite-guide-buy{background:#bd410f;color:#fff;border:1px solid #932e0a;border-radius:28px 28px 28px 5px;box-shadow:0 5px 0 #95300d,0 9px 15px #a43b1730}
+.bite-guide-chart{background:#fffbf0;border:2px solid #a17331;color:#3c2b19;border-radius:10px;box-shadow:inset 0 0 0 4px #eacb913b}
+.bite-guide-x{background:#d5e6d8;border:1px solid #83a68b;color:#254c34;border-radius:50%;font-size:22px!important;line-height:1}
+.bite-guide-risk{font-size:12px!important;line-height:1.5;color:#695344;margin:16px 0 0!important}
+.bite-guide-frame{position:relative;min-width:0;max-width:360px;margin:16px auto 0;padding:13px 13px 18px;background:#fffdfa;border:1px solid #d4c5b2;box-shadow:0 15px 32px #47301635;transform:rotate(3deg);width:90%}
+.bite-guide-frame::before{content:"";position:absolute;top:-13px;left:32%;width:37%;height:27px;background:#e7bc66b0;transform:rotate(-4deg);z-index:1;pointer-events:none}
+.bite-guide-frame img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#2a160d}
+.bite-guide-frame figcaption{text-align:center;padding:13px 4px 0;color:var(--ink)}
+.bite-guide-frame figcaption small{display:block;font:800 10px/1.4 ui-monospace,monospace;letter-spacing:.15em;color:var(--rust)}
+.bite-guide-frame figcaption b{display:block;font:italic 800 clamp(20px,3vw,30px)/1.2 Georgia,serif;margin-top:6px}
+@media(max-width:720px){.bite-guide{grid-template-columns:minmax(0,1fr);padding:24px 20px 28px;gap:24px}.bite-guide-frame{width:83%;max-width:300px;transform:rotate(2.4deg);margin-top:3px}.bite-guide-actions{grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr) 44px;gap:8px}.bite-guide-actions a{font-size:12px;padding-inline:6px;min-height:47px}.bite-guide-steps li{grid-template-columns:26px minmax(0,1fr);gap:8px}}
+@media(max-width:340px){.bite-guide{padding:22px 16px}.bite-guide-actions{grid-template-columns:minmax(0,1fr) 44px}.bite-guide-buy{grid-column:1/-1}.bite-guide-chart{grid-column:1}.bite-guide-x{grid-column:2}}
 </style>
 </head><body>
 <header><div class="wrap header"><a class="brand" href="/"><img src="/logo2%20(1).png" width="40" height="40" alt=""><span>APEX NETWORK<small>OFFICIAL ECOSYSTEM</small></span></a><nav aria-label="Page navigation"><a href="/meme-coins/">Collection</a><a href="#market">Market</a><a href="#whitepaper">Whitepaper</a><a href="#story">Story</a><a href="#rewards">Rewards</a><a href="#roadmap">Roadmap</a></nav></div></header>
@@ -24,9 +50,32 @@
 <section class="hero coin-dashboard" aria-labelledby="launch-title">
 <div class="stage"><img class="hero-art" src="/assets/bitten-vegetables/bitten-carrot.webp" width="512" height="512" alt="Official Bitten Carrot mascot" fetchpriority="high"></div>
 <div class="launch-copy"><div class="eyebrow">APEX NETWORK · SOLANA</div><h1 id="launch-title">Bitten Carrot</h1><div class="ticker">$BCARROT <span>Solana · Pump.fun</span></div><p class="launch-label" id="launch-state">LIVE ON SOLANA</p><time datetime="2026-12-18">Launched 18 December 2026</time></div>
-<div class="coin-actions" aria-label="Coin actions"><a class="button crypto-action action-primary" data-tone="trade" href="https://pump.fun/coin/FG525W6XY48utkoXLx6FvdCsHfT8qv5yhgznzNxDpump" target="_blank" rel="noopener noreferrer">Trade on Pump.fun ↗</a><button type="button" class="button crypto-action" data-tone="favorite" id="coin-favorite" aria-pressed="false">☆ Favorite</button><button type="button" class="button crypto-action" data-tone="market" id="coin-share">Share ↗</button></div>
+<div class="coin-actions" aria-label="Coin actions"><a class="button crypto-action action-primary" data-tone="trade" href="https://pump.fun/coin/FG525W6XY48utkoXLx6FvdCsHfT8qv5yhgznzNxDpump" target="_blank" rel="noopener noreferrer">BUY $BCARROT ↗</a><button type="button" class="button crypto-action" data-tone="favorite" id="coin-favorite" aria-pressed="false">☆ Favorite</button><button type="button" class="button crypto-action" data-tone="market" id="coin-share">Share ↗</button></div>
 <div class="coin-contract" id="launch-note"><div><small>Official Solana mint</small><code>FG525W6XY48utkoXLx6FvdCsHfT8qv5yhgznzNxDpump</code></div><button type="button" class="crypto-action" data-tone="solana" id="coin-copy">Copy contract</button></div>
 <div class="coin-more" aria-label="Coin resources"><a class="button crypto-action " data-tone="solana" href="https://solscan.io/token/FG525W6XY48utkoXLx6FvdCsHfT8qv5yhgznzNxDpump" target="_blank" rel="noopener noreferrer">Solscan ↗</a><a class="button crypto-action " data-tone="x" href="https://x.com/ApexNetworkApp" target="_blank" rel="noopener noreferrer">Official X ↗</a><a class="button crypto-action " data-tone="paper" href="#whitepaper">Whitepaper ↓</a><a class="button crypto-action " data-tone="story" href="#story">Discover My Story ↓</a></div><p id="coin-action-status" class="coin-copy-status" role="status"></p>
+</section>
+<section id="buy-guide" class="bite-guide" aria-labelledby="bite-guide-title">
+<div class="bite-guide-copy">
+<div class="bite-guide-kicker">BITTEN VERSE · CHAPTER 01 / 12</div>
+<h2 id="bite-guide-title">How to take your first bite</h2>
+<p class="bite-guide-sub">A simple guide to finding Bitten Carrot on Solana.</p>
+<ol class="bite-guide-steps">
+<li><span class="step-no" aria-hidden="true">01</span><span><strong>Get a Solana wallet.</strong> Use a compatible wallet such as Phantom or Solflare.</span></li>
+<li><span class="step-no" aria-hidden="true">02</span><span><strong>Have SOL ready.</strong> Keep enough SOL for your chosen amount and network fees.</span></li>
+<li><span class="step-no" aria-hidden="true">03</span><span><strong>Open Pump.fun.</strong> Tap BUY $BCARROT below. Verify the official mint before approving anything in your wallet.</span></li>
+<li><span class="step-no" aria-hidden="true">04</span><span><strong>Explore the market.</strong> View the price chart and follow official updates on X.</span></li>
+</ol>
+<div class="bite-guide-actions" aria-label="Bitten Carrot trading resources">
+<a class="bite-guide-buy" href="https://pump.fun/coin/FG525W6XY48utkoXLx6FvdCsHfT8qv5yhgznzNxDpump" target="_blank" rel="noopener noreferrer">BUY $BCARROT ↗</a>
+<a class="bite-guide-chart" id="bite-guide-chart" href="https://dexscreener.com/solana/FG525W6XY48utkoXLx6FvdCsHfT8qv5yhgznzNxDpump" target="_blank" rel="noopener noreferrer">CHART ↗</a>
+<a class="bite-guide-x" href="https://x.com/ApexNetworkApp" target="_blank" rel="noopener noreferrer" aria-label="Apex Network official X account">𝕏</a>
+</div>
+<p class="bite-guide-risk">BCARROT is a speculative meme coin and can lose all value. No returns are guaranteed. This is not financial advice.</p>
+</div>
+<figure class="bite-guide-frame">
+<img src="/assets/bitten-vegetables/bitten-carrot.webp" width="512" height="512" alt="Official Bitten Carrot mascot" loading="lazy">
+<figcaption><small>BITTEN VEGETABLES COLLECTION</small><b>01 · The First Bite</b></figcaption>
+</figure>
 </section>
 <section id="journey" class="panel curve-panel" data-insights aria-labelledby="curve-title"><div class="curve-heading"><div><h2 id="curve-title">Road to PumpSwap</h2><p class="curve-subtitle">$BCARROT · Solana</p></div><span class="curve-state" data-insight="curve-state">Checking…</span></div><div class="curve-value"><span>Bonding curve progress</span><strong data-insight="curve-value">—</strong></div><div class="curve-meter" role="progressbar" aria-label="Bonding curve token sell-through" aria-valuemin="0" aria-valuemax="100"><span class="curve-fill"></span></div><div class="curve-bottom"><span>Pump.fun</span><span>PumpSwap</span></div><div class="curve-detail"><span>Tokens remaining on curve</span><b data-insight="curve-remaining">—</b></div><p class="curve-footnote">Calculated from the original curve token reserve and its current on-chain balance. This is not price growth.</p><div class="curve-meta"><span data-insight="curve-update" role="status">Loading Solana data…</span><a href="https://solscan.io/account/Ch52THcQb9sjWrHiqCHsgotReMKGhFMD4XDw9zjXJDpW" target="_blank" rel="noopener noreferrer">On-chain curve ↗</a></div><div class="curve-actions"><a class="button crypto-action curve-pool-link" data-tone="trade" hidden target="_blank" rel="noopener noreferrer">PumpSwap pool ↗</a></div></section>
 <section id="market" class="panel coin-market" aria-labelledby="market-title">
@@ -62,6 +111,7 @@ function chartUpdate(){
   if(!pair)return;
   const url="https://dexscreener.com/solana/"+encodeURIComponent(pair.pairAddress);
   el("market-source").href=url;
+  el("bite-guide-chart").href=url;
   chartLink.href=url;chartLink.hidden=false;
   if(!chart.open)return;
   if(chartPair!==pair.pairAddress){
@@ -82,6 +132,7 @@ function reset(){
   pair=null;lastUpdated=null;["price","change","cap","volume","liquidity","buys","sells","fdv"].forEach(k=>set(k,"—"));
   el("market-change").classList.remove("positive","negative");frame.hidden=true;frame.removeAttribute("src");chartPair=null;chartLink.hidden=true;
   el("market-source").href="https://dexscreener.com/solana/"+mint;
+  el("bite-guide-chart").href="https://dexscreener.com/solana/"+mint;
   chartStatus.textContent="No indexed trading pair yet.";
 }
 async function loadMarket(){
