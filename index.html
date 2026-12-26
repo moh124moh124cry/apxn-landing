@@ -124,6 +124,43 @@
                 inset 0 1px 0 rgba(255, 255, 255, 0.11);
         }
 
+        .blockchain-hero {
+            display: flex;
+            align-items: center;
+            gap: clamp(8px, 3.5vw, 16px);
+            width: 100%;
+            max-width: 390px;
+            min-height: 62px;
+            margin: -14px auto 14px;
+            padding: 7px clamp(10px, 4vw, 18px) 7px clamp(12px, 5.8vw, 24px);
+            border: 2px solid #ffda28;
+            border-radius: 16px;
+            background: radial-gradient(ellipse 72% 42% at 50% 0%, #1768ff 0%, #073bab88 45%, transparent 100%), linear-gradient(#071b4c, #030a20);
+            box-shadow: inset 0 2px 10px #1263ff66, 0 0 18px #135cff26;
+            color: #ffcf16;
+            text-align: left;
+            font-weight: 900;
+            font-size: clamp(19px, 5.7vw, 24px);
+            line-height: 1.1;
+        }
+        .blockchain-hero:hover, .blockchain-hero:focus-visible {
+            box-shadow: inset 0 2px 16px #1263ff99, 0 0 18px #135cff66;
+        }
+        .blockchain-hero small {
+            display: block;
+            margin-top: 4px;
+            color: white;
+            font-size: clamp(9px, 2.85vw, 12px);
+            letter-spacing: .12em;
+            font-weight: 800;
+        }
+        @media (min-width: 640px) {
+            .blockchain-hero { margin-top: -28px; }
+        }
+        @media (min-width: 1024px) {
+            .blockchain-hero { margin-top: 28px; }
+        }
+
         .nav-3d.blockchain-nav {
             color: #fde047;
             border-color: #eab308;
@@ -394,6 +431,19 @@
     <section id="home" class="relative pt-24 sm:pt-28 pb-10 sm:pb-12 px-5 sm:px-6 overflow-hidden">
         <div class="hero-glow"></div>
         <div class="max-w-6xl mx-auto w-full relative z-10 text-center">
+
+            <a class="blockchain-hero" href="#devnet">
+                <svg aria-hidden="true" width="48" height="42" viewBox="0 0 48 42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                    <path d="M24 2l8 4.5v9L24 20l-8-4.5v-9z M16 6.5l8 4.5 8-4.5 M24 11v9"/>
+                    <path d="M9 22l8 4.5v9L9 40l-8-4.5v-9z M1 26.5L9 31l8-4.5 M9 31v9"/>
+                    <path d="M39 22l8 4.5v9L39 40l-8-4.5v-9z M31 26.5l8 4.5 8-4.5 M39 31v9"/>
+                    <path stroke="white" d="M17 18l-4 4 M31 18l4 4 M19 32h10"/>
+                </svg>
+                <span class="border-l border-white/25 pl-3 sm:pl-4">Blockchain<small>EXPLORE APXN DEVNET V2</small></span>
+                <svg aria-hidden="true" class="ml-auto shrink-0" width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3l5 5-5 5"/>
+                </svg>
+            </a>
 
             <span class="inline-flex items-center gap-2 border border-yellow-500/30 bg-yellow-500/10 text-yellow-400 px-4 py-2 rounded-full text-xs font-black uppercase tracking-[0.18em] mb-7">
                 Apex Network • APXN Ecosystem
